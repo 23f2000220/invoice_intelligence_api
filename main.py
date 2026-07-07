@@ -38,8 +38,9 @@ Extraction rules:
 Priority rules:
 - urgent: urgent, immediate, asap, rush, same day, overnight, critical, overdue, final notice.
 - high: high priority, expedite, priority, pay immediately, due today, fast track, priority processing.
-- low: low priority, when convenient, no rush, not urgent, at your convenience, standard terms, routine.
-- normal: only when no urgency cue is present.
+- low: low priority, when convenient, no rush, not urgent, at your convenience, standard terms, routine, standard, normal processing, no hurry, whenever convenient.
+- normal: only when the text has no urgency cue and no low-priority cue.
+Important: if any low-priority cue appears, output low, not normal.
 
 - contact_email: lowercased.
 - line_items: array of {sku, quantity, unit_price} in the order they appear; unit_price is an integer.
