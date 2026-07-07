@@ -32,18 +32,15 @@ async def extract_invoice(request: Request):
                     "content": text,
                 },
             ],
-            response_format={
-                "type": "json_schema",
-                "json_schema": {
+            text={
+                "format": {
+                    "type": "json_schema",
                     "name": "invoice_extraction",
                     "schema": schema,
                     "strict": True,
-                },
+                }
             },
         )
-
-        content = resp.output_text
-        return json.loads(content)
-
+        return json.loads(resp.output_text)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
